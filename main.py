@@ -1,6 +1,7 @@
 import pygame
 import random
 import math
+import time
 from game_engine import Game, GameState, Vector2, CollisionGroup, SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
 from upgrades import UpgradeManager, Asteroid, ResourceType
@@ -107,10 +108,7 @@ class SpaceSurvivalGame(Game):
                 if event.key == pygame.K_TAB:
                     self.show_upgrade_panel = not self.show_upgrade_panel
                     if self.show_upgrade_panel:
-                        self.previous_state = GameState.PLAYING
                         self.current_state = GameState.PAUSED
-                    else:
-                        self.current_state = GameState.PLAYING
         elif self.current_state == GameState.PAUSED:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_TAB:
@@ -122,7 +120,6 @@ class SpaceSurvivalGame(Game):
                 self.upgrade_panel.handle_event(event)
     
     def update(self):
-        import time
         current_time = time.time()
         self.dt = current_time - self.last_time
         self.last_time = current_time

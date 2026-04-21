@@ -146,12 +146,11 @@ class BaseEnemy(Entity):
     
     def on_collision(self, other: Entity):
         if other.collision_group == CollisionGroup.PLAYER:
-            if self.collision_cooldown > 0:
+            if not self.alive:
                 return
             if hasattr(other, 'take_damage'):
                 other.take_damage(self.damage_on_contact)
-                self.collision_cooldown = self.collision_cooldown_duration
-                self.die()
+            self.die()
 
 class ScoutEnemy(BaseEnemy):
     def __init__(self, pos: Vector2, wave_multiplier: float = 1.0):

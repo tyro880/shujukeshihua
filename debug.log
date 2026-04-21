@@ -1,0 +1,16 @@
+[25208:19248:0421/123929.706:WARNING:data_router_sender.cpp(28)] [DataRouterSender] RegisterReceiver not supported on sender side, route=/sg_tool/./pingback_receiver
+[25208:19248:0421/123929.708:WARNING:data_router_sender.cpp(28)] [DataRouterSender] RegisterReceiver not supported on sender side, route=/sg_tool/./pingback_receiver
+[25208:19248:0421/123929.893:WARNING:kernel_switch.cc(127)] [Engine] GetProductDataInfo failed for: input_cloud_request_rank_1
+[25208:19248:0421/123930.470:WARNING:t_skinfilemap.cpp(63)] SGRenderLog:CheckUpdate newMem.OpenMem Suc, szNewMem:Local\sgime_skin.v3.filemap.sogouime
+[25208:19248:0421/123930.471:WARNING:t_skinfilemap.cpp(65)] SGRenderLog:CheckUpdate finish: old version:1
+[25208:19248:0421/123930.471:WARNING:t_skinfilemap.cpp(67)] SGRenderLog:CheckUpdate finish: new version:3
+[10004:19140:0421/124015.473:WARNING:data_router_sender.cpp(28)] [DataRouterSender] RegisterReceiver not supported on sender side, route=/sg_tool/./pingback_receiver
+[10004:19140:0421/124015.475:WARNING:data_router_sender.cpp(28)] [DataRouterSender] RegisterReceiver not supported on sender side, route=/sg_tool/./pingback_receiver
+[10004:19140:0421/124015.560:WARNING:kernel_switch.cc(127)] [Engine] GetProductDataInfo failed for: input_cloud_request_rank_1
+[10004:19140:0421/124015.718:WARNING:t_skinfilemap.cpp(63)] SGRenderLog:CheckUpdate newMem.OpenMem Suc, szNewMem:Local\sgime_skin.v3.filemap.sogouime
+[10004:19140:0421/124015.718:WARNING:t_skinfilemap.cpp(65)] SGRenderLog:CheckUpdate finish: old version:1
+[10004:19140:0421/124015.718:WARNING:t_skinfilemap.cpp(67)] SGRenderLog:CheckUpdate finish: new version:3
+[10004:19140:0421/124107.325:WARNING:platform_adapters.cpp(455)] EncryptFunctionAdapter: b2i_PublicKey only consumed 0 of 148 bytes
+[10004:19140:0421/124107.326:WARNING:platform_adapters.cpp(455)] EncryptFunctionAdapter: b2i_PublicKey only consumed 0 of 148 bytes
+[10004:19140:0421/124107.572:WARNING:platform_adapters.cpp(455)] EncryptFunctionAdapter: b2i_PublicKey only consumed 0 of 148 bytes
+[10004:19140:0421/124107.572:WARNING:platform_adapters.cpp(455)] EncryptFunctionAdapter: b2i_PublicKey only consumed 0 of 148 bytes
