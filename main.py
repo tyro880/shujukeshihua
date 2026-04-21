@@ -122,7 +122,22 @@ class SpaceSurvivalGame(Game):
                 self.upgrade_panel.handle_event(event)
     
     def update(self):
-        super().update()
+        import time
+        current_time = time.time()
+        self.dt = current_time - self.last_time
+        self.last_time = current_time
+        
+        max_dt = 1.0 / 30.0
+        if self.dt > max_dt:
+            self.dt = max_dt
+        
+        if self.state_transition.active:
+            result = self.state_transition.update(self.dt)
+            if result is not None:
+                self._handle_transition_complete(result)
+        
+        self._update_screen_shake(self.dt)
+        self._update_stars(self.dt)
         
         if self.current_state == GameState.MENU:
             self.main_menu.update(self.dt)
@@ -143,6 +158,10 @@ class SpaceSurvivalGame(Game):
         
         if self.player and self.player.alive:
             self.player.handle_input(keys, mouse_pos, mouse_buttons)
+        
+        self.entity_manager.update_all(self.dt)
+        
+        self.collision_system.update(self.entity_manager)
         
         if self.spawner:
             self.spawner.update(self.dt)

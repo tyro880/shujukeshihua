@@ -4,6 +4,7 @@ from typing import Tuple, Optional, List, Callable
 from game_engine import SCREEN_WIDTH, SCREEN_HEIGHT, GameState
 from upgrades import UpgradeType, UpgradeManager, UPGRADE_INFO, RESOURCE_COLORS, ResourceType
 from enemies import EnemySpawner
+from font_manager import get_font
 
 class Button:
     def __init__(self, rect: pygame.Rect, text: str, callback: Optional[Callable] = None,
@@ -17,7 +18,7 @@ class Button:
         self.hover_color = hover_color
         self.text_color = text_color
         self.is_hovered = False
-        self.font = pygame.font.Font(None, 36)
+        self.font = get_font(36)
     
     def handle_event(self, event: pygame.event.Event):
         if event.type == pygame.MOUSEMOTION:
@@ -37,9 +38,9 @@ class Button:
 
 class HUD:
     def __init__(self):
-        self.font_small = pygame.font.Font(None, 24)
-        self.font_medium = pygame.font.Font(None, 32)
-        self.font_large = pygame.font.Font(None, 48)
+        self.font_small = get_font(24)
+        self.font_medium = get_font(32)
+        self.font_large = get_font(48)
     
     def render(self, surface: pygame.Surface, player, upgrade_manager: UpgradeManager,
                spawner: EnemySpawner, game_time: float):
@@ -143,9 +144,9 @@ class HUD:
 class UpgradePanel:
     def __init__(self, upgrade_manager: UpgradeManager):
         self.upgrade_manager = upgrade_manager
-        self.font_small = pygame.font.Font(None, 24)
-        self.font_medium = pygame.font.Font(None, 32)
-        self.font_large = pygame.font.Font(None, 48)
+        self.font_small = get_font(24)
+        self.font_medium = get_font(32)
+        self.font_large = get_font(48)
         
         self.panel_width = 600
         self.panel_height = 500
@@ -255,9 +256,9 @@ class MainMenu:
     def __init__(self, start_callback: Callable, high_score: int = 0):
         self.start_callback = start_callback
         self.high_score = high_score
-        self.font_title = pygame.font.Font(None, 72)
-        self.font_medium = pygame.font.Font(None, 48)
-        self.font_small = pygame.font.Font(None, 32)
+        self.font_title = get_font(72)
+        self.font_medium = get_font(48)
+        self.font_small = get_font(32)
         
         button_x = (SCREEN_WIDTH - 200) // 2
         button_y = SCREEN_HEIGHT // 2 + 50
@@ -327,9 +328,9 @@ class GameOverScreen:
     def __init__(self, restart_callback: Callable, menu_callback: Callable):
         self.restart_callback = restart_callback
         self.menu_callback = menu_callback
-        self.font_large = pygame.font.Font(None, 64)
-        self.font_medium = pygame.font.Font(None, 40)
-        self.font_small = pygame.font.Font(None, 32)
+        self.font_large = get_font(64)
+        self.font_medium = get_font(40)
+        self.font_small = get_font(32)
         
         button_width = 180
         button_height = 50

@@ -88,6 +88,8 @@ class BaseEnemy(Entity):
         self.player_ref: Optional[Entity] = None
         self.damage_on_contact = 20
         self.death_resources: List[Tuple[ResourceType, int]] = []
+        self.collision_cooldown = 0.0
+        self.collision_cooldown_duration = 0.5
     
     def find_player(self) -> Optional[Entity]:
         if self.game:
@@ -137,10 +139,18 @@ class BaseEnemy(Entity):
         
         self.kill()
     
+    def update(self, dt: float):
+        super().update(dt)
+        if self.collision_cooldown > 0:
+            self.collision_cooldown -= dt
+    
     def on_collision(self, other: Entity):
         if other.collision_group == CollisionGroup.PLAYER:
+            if self.collision_cooldown > 0:
+                return
             if hasattr(other, 'take_damage'):
                 other.take_damage(self.damage_on_contact)
+                self.collision_cooldown = self.collision_cooldown_duration
 
 class ScoutEnemy(BaseEnemy):
     def __init__(self, pos: Vector2, wave_multiplier: float = 1.0):

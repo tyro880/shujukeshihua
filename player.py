@@ -333,10 +333,14 @@ class Player(Entity):
         self.health = self.max_health
         self.shield = self.max_shield
         self.invincible = False
+        self.invincible_timer = 0.0
+        self.flash_timer = 0.0
         self.visible = True
         self.nearby_asteroid = None
         self.collection_beam = None
         self.alive = True
+        self.is_moving = False
+        self.engine_particle_timer = 0.0
         
         self.weapon = WeaponSystem(self)
         self.weapon_type = WeaponType.SINGLE
