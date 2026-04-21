@@ -303,23 +303,10 @@ class MainMenu:
         subtitle_rect = subtitle_surface.get_rect(center=(SCREEN_WIDTH // 2, title_y + 60))
         surface.blit(subtitle_surface, subtitle_rect)
         
-        controls_text = [
-            "WASD / 方向键 - 移动",
-            "鼠标 - 瞄准",
-            "左键 - 射击",
-            "Tab - 升级面板"
-        ]
-        
-        controls_y = SCREEN_HEIGHT - 120
-        for i, text in enumerate(controls_text):
-            control_surface = self.font_small.render(text, True, (150, 150, 150))
-            control_rect = control_surface.get_rect(center=(SCREEN_WIDTH // 2, controls_y + i * 25))
-            surface.blit(control_surface, control_rect)
-        
         if self.high_score > 0:
             high_score_text = f"最高分: {self.high_score}"
             high_score_surface = self.font_medium.render(high_score_text, True, (255, 220, 100))
-            high_score_rect = high_score_surface.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
+            high_score_rect = high_score_surface.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 50))
             surface.blit(high_score_surface, high_score_rect)
         
         self.start_button.render(surface)

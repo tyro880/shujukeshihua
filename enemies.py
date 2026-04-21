@@ -151,6 +151,7 @@ class BaseEnemy(Entity):
             if hasattr(other, 'take_damage'):
                 other.take_damage(self.damage_on_contact)
                 self.collision_cooldown = self.collision_cooldown_duration
+                self.die()
 
 class ScoutEnemy(BaseEnemy):
     def __init__(self, pos: Vector2, wave_multiplier: float = 1.0):
